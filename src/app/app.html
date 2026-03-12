@@ -1,0 +1,106 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+
+    <div class="col-12 text-center mb-4">
+      <h1 class="display-5 fw-bold text-dark">Panel de Control Académico</h1>
+      <p class="text-muted">Administración de registros de estudiantes</p>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-header py-3" [ngClass]="editando ? 'bg-warning text-dark' : 'bg-primary text-white'">
+          <h5 class="mb-0 text-center">
+            {{ editando ? 'Editar Estudiante' : 'Nuevo Estudiante' }}
+          </h5>
+        </div>
+        <div class="card-body p-4">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Nombre Completo</label>
+            <input type="text" [(ngModel)]="estudianteActual.nombre"
+                   class="form-control" placeholder="Ej: Sofía Pérez">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Carrera</label>
+            <input type="text" [(ngModel)]="estudianteActual.carrera"
+                   class="form-control" placeholder="Ej: Ing. Software">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Promedio Final</label>
+            <input type="number" [(ngModel)]="estudianteActual.promedio"
+                   class="form-control" placeholder="0.0">
+          </div>
+
+          <div class="d-grid gap-2 mt-4">
+            <button (click)="guardarEstudiante()"
+                    class="btn btn-lg shadow-sm"
+                    [ngClass]="editando ? 'btn-warning' : 'btn-primary'">
+              {{ editando ? 'Guardar Cambios' : 'Registrar Estudiante' }}
+            </button>
+
+            <button *ngIf="editando" (click)="limpiarFormulario()"
+                    class="btn btn-outline-secondary">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th class="ps-4">Estudiante</th>
+                  <th>Carrera</th>
+                  <th class="text-center">Promedio</th>
+                  <th class="text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let est of listaEstudiantes">
+                  <td class="ps-4">
+                    <div class="fw-bold">{{ est.nombre }}</div>
+                  </td>
+                  <td>{{ est.carrera }}</td>
+                  <td class="text-center">
+                    <span class="badge rounded-pill"
+                          [ngClass]="est.promedio >= 8 ? 'bg-success' : 'bg-danger'">
+                      {{ est.promedio }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <button (click)="prepararEdicion(est)"
+                            class="btn btn-sm btn-outline-info me-2">
+                      Editar
+                    </button>
+                    <button (click)="eliminarEstudiante(est.id)"
+                            class="btn btn-sm btn-outline-danger">
+                      Borrar
+                    </button>
+                  </td>
+                </tr>
+
+                <tr *ngIf="listaEstudiantes.length === 0">
+                  <td colspan="4" class="text-center py-5 text-muted">
+                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                    No hay estudiantes registrados.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="text-center mt-5 mb-3 text-muted">
+  <small>Desarrollado en Angular Framework • 2026</small>
+</footer>

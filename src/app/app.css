@@ -1,0 +1,8 @@
+/* Estilo minimalista */
+.container { max-width: 1100px; }
+.card { border-radius: 12px; }
+.form-control { border-radius: 8px; border: 1px solid #dee2e6; }
+.table { font-size: 0.95rem; }
+.table thead th { border: none; padding: 15px; }
+.table tbody td { padding: 15px; border-bottom: 1px solid #f0f0f0; }
+.btn { border-radius: 8px; font-weight: 500; }
